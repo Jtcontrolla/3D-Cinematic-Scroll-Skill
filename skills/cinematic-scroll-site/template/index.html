@@ -1,0 +1,336 @@
+<!doctype html>
+<!--
+  CINEMATIC SCROLL SITE: page skeleton.
+  data-template-demo marks demo content. scripts/check-site.mjs fails until
+  every demo text is replaced and this attribute is removed.
+-->
+<html lang="en" data-template-demo>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Monolith | A cinematic scroll experience (demo)</title>
+    <meta name="description" content="Demo of a scroll-driven cinematic website: one continuous film, scrubbed by scroll, with interactive subjects you can discover inside the video." />
+    <meta name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Open Graph / social. Use absolute URLs once the domain is known. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Monolith" />
+    <meta property="og:title" content="Monolith | A cinematic scroll experience" />
+    <meta property="og:description" content="One continuous film, scrubbed by scroll, with subjects you can discover inside the video." />
+    <meta property="og:image" content="/media/poster.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/media/poster.webp" fetchpriority="high" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Monolith",
+        "description": "Demo organisation for the cinematic scroll template."
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- Loader: real progress of the film download -->
+    <div class="loader" role="status" aria-live="polite">
+      <div class="loader__mark">
+        <p class="loader__word">MONOLITH</p>
+        <div class="loader__line" aria-hidden="true"><i></i></div>
+        <p class="loader__meta"><span>Preparing the film</span> <span class="loader__pct">0%</span></p>
+      </div>
+    </div>
+
+    <!-- The one continuous film behind every section. Never add a second <video>. -->
+    <div class="film" aria-hidden="true">
+      <div class="film__frame">
+        <video class="film__video" muted playsinline preload="metadata" poster="/media/poster.webp" disablepictureinpicture disableremoteplayback></video>
+      </div>
+      <div class="film__dim"></div>
+      <div class="film__vignette"></div>
+      <div class="film__grain"></div>
+    </div>
+
+    <!-- Interactive subjects inside the film (positioned by src/core/hotspots.js) -->
+    <div class="hotspots" role="group" aria-label="Subjects in the film">
+      <div class="hotspots__stage"></div>
+    </div>
+
+    <header class="nav">
+      <a class="nav__logo" href="#top" aria-label="Monolith, back to top" data-cursor="link">
+        <!-- Replace with the supplied logo (inline SVG preferred, currentColor fill) -->
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h4v18zm6 0V8h4v13zm6 0V13h4v8z" /></svg>
+        <span class="logo-word">MONOLITH</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="#collection" data-cursor="link">Collection</a>
+        <a class="nav__link" href="#engineering" data-cursor="link">Engineering</a>
+        <a class="nav__link" href="#discover" data-cursor="link">Discover</a>
+        <a class="nav__link" href="#story" data-cursor="link">Story</a>
+        <a class="nav__link" href="#news" data-cursor="link">News</a>
+      </nav>
+      <div class="nav__end">
+        <a class="btn btn--glass btn--sm nav__cta" href="#contact" data-cursor="button">Contact</a>
+        <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-cursor="button">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" hidden inert>
+      <div class="menu__bg glass glass--strong"></div>
+      <div class="menu__inner">
+        <nav aria-label="Menu">
+          <ul class="menu__list">
+            <li class="menu__item"><a href="#collection" data-cursor="link"><span>01</span>Collection</a></li>
+            <li class="menu__item"><a href="#engineering" data-cursor="link"><span>02</span>Engineering</a></li>
+            <li class="menu__item"><a href="#discover" data-cursor="link"><span>03</span>Discover</a></li>
+            <li class="menu__item"><a href="#story" data-cursor="link"><span>04</span>Story</a></li>
+            <li class="menu__item"><a href="#gallery" data-cursor="link"><span>05</span>Gallery</a></li>
+            <li class="menu__item"><a href="#news" data-cursor="link"><span>06</span>News</a></li>
+            <li class="menu__item"><a href="#contact" data-cursor="link"><span>07</span>Contact</a></li>
+          </ul>
+        </nav>
+        <div class="menu__aside">
+          <p class="eyebrow">Scroll to drive the film</p>
+          <p class="menu__note">Every section plays its own part of one continuous film. Stop scrolling and the frame holds.</p>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <!--
+        .experience = everything that plays over the film.
+        data-video="t0,t1": the slice of the film (seconds) this section owns.
+        data-dim: how dark the film is behind the section (contrast for the copy).
+      -->
+      <div class="experience">
+        <!-- 1. Hero -->
+        <section class="hero" id="top" data-video="0,2" data-dim="0.2" aria-labelledby="hero-title">
+          <div class="hero__inner">
+            <p class="hero__eyebrow eyebrow">Demo template · Scroll-driven film</p>
+            <h1 class="hero__title display" id="hero-title">Motion,<br />held still.</h1>
+            <p class="hero__lead">One continuous film runs behind this page. Scroll forward and it plays, scroll back and it rewinds, stop and it waits on the exact frame.</p>
+            <div class="hero__ctas">
+              <a class="btn btn--solid btn--lg" href="#collection" data-cursor="button" data-magnetic="0.3">Explore the collection</a>
+              <a class="btn btn--glass btn--lg" href="#discover" data-cursor="button">Discover in the film</a>
+            </div>
+          </div>
+          <aside class="hero__meta glass" aria-label="How it works">
+            <p class="eyebrow">Interactive</p>
+            <p>Bright frames appear around subjects as they cross the film. Hover, click or tap them.</p>
+          </aside>
+          <a class="hero__scroll" href="#intro" data-cursor="link"><span>Scroll</span><i aria-hidden="true"></i></a>
+        </section>
+
+        <!-- 2. Brand introduction -->
+        <section class="intro" id="intro" data-video="2,4" data-dim="0.5" aria-labelledby="intro-title">
+          <div class="intro__grid">
+            <p class="eyebrow">01 · The idea</p>
+            <h2 class="display display--md" id="intro-title" data-split>A page that behaves like a camera.</h2>
+            <div class="intro__copy glass" data-reveal>
+              <p>Instead of autoplaying a clip, the film is tied to your scroll. Each section owns a slice of it, so the words and the picture arrive together, whatever the size of your screen.</p>
+              <span class="rule" data-rule aria-hidden="true"></span>
+              <p class="intro__sign">This copy is demo content. Replace it with the brand's own words.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Showcase (subjects) -->
+        <section class="showcase" id="collection" data-video="4,5.8" data-dim="0.55" aria-labelledby="collection-title">
+          <header class="section-head">
+            <p class="eyebrow">02 · Collection</p>
+            <h2 class="display display--md" id="collection-title" data-split>Three subjects, one film.</h2>
+            <p class="section-head__lead" data-reveal="up">Each card opens the same panel as the hotspot in the film. Keep scrolling and the first one crosses the frame.</p>
+          </header>
+          <ul class="showcase__list" role="list"></ul>
+        </section>
+
+        <!--
+          STAGE: a subject crosses the frame. Keep the picture clear: one small
+          caption in a corner (stage--bl | stage--br | stage--tl | stage--tr),
+          nothing over the subject while its hotspot is active.
+        -->
+        <section class="stage stage--bl" id="stage-aster" data-video="5.8,14.2" data-dim="0" aria-labelledby="stage-aster-title">
+          <div class="stage__caption glass">
+            <p class="eyebrow">In the film · 01</p>
+            <h2 class="stage__title" id="stage-aster-title">Aster</h2>
+            <p class="stage__text">Select the frame that follows it across the picture.</p>
+          </div>
+        </section>
+
+        <!-- 4. Engineering / technology -->
+        <section class="engineering" id="engineering" data-video="14.2,15.8" data-dim="0.6" aria-labelledby="engineering-title">
+          <header class="section-head">
+            <p class="eyebrow">03 · Engineering</p>
+            <h2 class="display display--md" id="engineering-title" data-split>Built on three parts.</h2>
+          </header>
+          <ul class="features" role="list">
+            <li class="feature glass" data-batch="features" data-tilt="5">
+              <p class="feature__n" data-tilt-depth="30">01</p>
+              <h3 class="feature__title" data-tilt-depth="20">One controller</h3>
+              <p class="feature__text">A single video element and a single source of truth for time. Scroll sets the target; hotspots follow the frame on screen.</p>
+            </li>
+            <li class="feature glass" data-batch="features" data-tilt="5">
+              <p class="feature__n" data-tilt-depth="30">02</p>
+              <h3 class="feature__title" data-tilt-depth="20">Frame-accurate seeking</h3>
+              <p class="feature__text">The film is encoded with a keyframe every few frames and loaded into memory, so every seek is local and instant.</p>
+            </li>
+            <li class="feature glass" data-batch="features" data-tilt="5">
+              <p class="feature__n" data-tilt-depth="30">03</p>
+              <h3 class="feature__title" data-tilt-depth="20">Keyframed hotspots</h3>
+              <p class="feature__text">Boxes measured on the video frame in percentages, interpolated between keyframes, so they track moving subjects at any size.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="stage stage--br" id="stage-vela" data-video="15.8,24.2" data-dim="0" aria-labelledby="stage-vela-title">
+          <div class="stage__caption glass">
+            <p class="eyebrow">In the film · 02</p>
+            <h2 class="stage__title" id="stage-vela-title">Vela</h2>
+            <p class="stage__text">It grows as it nears the lens. The frame grows with it.</p>
+          </div>
+        </section>
+
+        <!-- 5. Performance highlights -->
+        <section class="performance" id="performance" data-video="24.2,25.8" data-dim="0.45" aria-labelledby="performance-title">
+          <div class="statement" aria-hidden="true">
+            <p class="statement__line" data-text="Scroll is the">Scroll is the</p>
+            <p class="statement__line" data-text="timeline.">timeline.</p>
+          </div>
+          <h2 class="visually-hidden" id="performance-title">The template in numbers</h2>
+          <dl class="stats glass" data-reveal>
+            <div class="stat"><dt>Video elements</dt><dd><span data-count="1">1</span></dd></div>
+            <div class="stat"><dt>Keyframe interval</dt><dd><span data-count="8">8</span><small>frames</small></dd></div>
+            <div class="stat"><dt>Scrub smoothing</dt><dd><span data-count="0.6" data-decimals="1">0.6</span><small>s</small></dd></div>
+            <div class="stat"><dt>WebGL required</dt><dd><span data-count="0">0</span></dd></div>
+          </dl>
+        </section>
+
+        <section class="stage stage--tr" id="stage-orin" data-video="25.8,34.2" data-dim="0" aria-labelledby="stage-orin-title">
+          <div class="stage__caption glass">
+            <p class="eyebrow">In the film · 03</p>
+            <h2 class="stage__title" id="stage-orin-title">Orin</h2>
+            <p class="stage__text">Low in the frame, against the grain of the first pass.</p>
+          </div>
+        </section>
+
+        <!-- 6. Interactive discovery -->
+        <section class="discover" id="discover" data-video="34.2,34.7" data-dim="0.7" aria-labelledby="discover-title">
+          <header class="section-head">
+            <p class="eyebrow">04 · Discover</p>
+            <h2 class="display display--md" id="discover-title" data-split>Find them in the film.</h2>
+            <p class="section-head__lead" data-reveal="up">Choose a subject to preview it, open its details, or fly the film to the moment it appears.</p>
+          </header>
+          <div class="discover__ui glass glass--strong" data-reveal>
+            <div class="discover__tabs" role="tablist" aria-label="Subjects" aria-orientation="vertical"></div>
+            <div class="discover__view"></div>
+          </div>
+        </section>
+
+        <!-- 7. Story / heritage -->
+        <section class="story" id="story" data-video="34.7,35.2" data-dim="0.6" aria-labelledby="story-title">
+          <header class="section-head">
+            <p class="eyebrow">05 · Story</p>
+            <h2 class="display display--md" id="story-title" data-split>How it comes together.</h2>
+          </header>
+          <ol class="timeline" role="list">
+            <li class="timeline__item glass" data-batch="story">
+              <p class="timeline__year">Step 01</p>
+              <h3>Study the footage</h3>
+              <p>Extract gridded frames, note when each subject enters and leaves, and where the camera rests.</p>
+            </li>
+            <li class="timeline__item glass" data-batch="story">
+              <p class="timeline__year">Step 02</p>
+              <h3>Cut the film into chapters</h3>
+              <p>Give every section a slice of time, so copy arrives with the picture that supports it.</p>
+            </li>
+            <li class="timeline__item glass" data-batch="story">
+              <p class="timeline__year">Step 03</p>
+              <h3>Place the hotspots</h3>
+              <p>Keyframe each subject's box and check it at every screen size in debug mode.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- 8. Gallery (pinned horizontal on desktop) -->
+        <section class="gallery" id="gallery" data-video="35.2,35.5" data-dim="0.75" aria-labelledby="gallery-title">
+          <header class="gallery__head">
+            <p class="eyebrow">06 · Gallery</p>
+            <h2 class="display display--md" id="gallery-title">Stills from the film.</h2>
+          </header>
+          <div class="gallery__viewport">
+            <ul class="gallery__track" role="list"></ul>
+          </div>
+        </section>
+
+        <!-- 9. News -->
+        <section class="news" id="news" data-video="35.5,35.75" data-dim="0.8" aria-labelledby="news-title">
+          <header class="section-head">
+            <p class="eyebrow">07 · Journal</p>
+            <h2 class="display display--md" id="news-title" data-split>Latest notes.</h2>
+          </header>
+          <ul class="news__list" role="list"></ul>
+        </section>
+
+        <!-- 10. Finale / contact -->
+        <section class="finale" id="contact" data-video="35.75,35.95" data-dim="0.55" aria-labelledby="contact-title">
+          <h2 class="finale__title display" id="contact-title" data-scale-in>Make it yours.</h2>
+          <p class="finale__lead" data-reveal="up">Replace the film, the words and the subjects. The engine stays the same.</p>
+          <div class="finale__ctas" data-reveal="up">
+            <a class="btn btn--solid btn--lg" href="#top" data-cursor="button" data-magnetic="0.3">Back to the start</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__top">
+        <p class="footer__word" aria-hidden="true">MONOLITH</p>
+        <div class="footer__cols">
+          <nav class="footer__col" aria-label="Footer">
+            <h2 class="footer__h">Explore</h2>
+            <ul>
+              <li><a class="footer__link" href="#collection" data-cursor="link">Collection</a></li>
+              <li><a class="footer__link" href="#engineering" data-cursor="link">Engineering</a></li>
+              <li><a class="footer__link" href="#story" data-cursor="link">Story</a></li>
+              <li><a class="footer__link" href="#news" data-cursor="link">Journal</a></li>
+            </ul>
+          </nav>
+          <div class="footer__col">
+            <h2 class="footer__h">Subjects</h2>
+            <ul class="footer__subjects"></ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__h">Contact</h2>
+            <ul class="footer__contact"></ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__h">Follow</h2>
+            <ul class="footer__social"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span class="footer__year">2026</span> Monolith (demo). All rights reserved.</p>
+        <a class="footer__link" href="#top" data-cursor="link">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <aside class="rail" aria-label="Film chapters">
+      <div class="rail__line" aria-hidden="true"><i class="rail__fill"></i></div>
+      <ol class="rail__stops"></ol>
+      <p class="rail__time" aria-hidden="true">00:00</p>
+    </aside>
+
+    <noscript><p class="noscript">This experience uses JavaScript to play its film. All content is still readable below.</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

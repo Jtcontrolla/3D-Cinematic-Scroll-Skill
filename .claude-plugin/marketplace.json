@@ -1,0 +1,19 @@
+{
+  "name": "cinematic-scroll",
+  "owner": {
+    "name": "Timothy-Jacob Miyenseigha Marvellous"
+  },
+  "metadata": {
+    "description": "Skills for building cinematic, scroll-driven websites with Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "cinematic-scroll-site",
+      "source": "./",
+      "description": "Premium 3D cinematic scroll-driven websites: scroll-scrubbed film, in-video hotspots, glass panels, GSAP choreography.",
+      "version": "1.0.0",
+      "category": "development"
+    }
+  ]
+}

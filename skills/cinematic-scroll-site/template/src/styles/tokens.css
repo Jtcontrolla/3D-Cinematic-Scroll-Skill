@@ -1,0 +1,66 @@
+/* =========================================================================
+   TOKENS: the only place colours, type and spacing are defined.
+   Default direction: monochrome luxury (black, white, greys). Adapt these
+   to the brand (references/design-direction.md), never per component.
+   ========================================================================= */
+:root {
+  /* Monochrome ramp */
+  --black: #050505;
+  --ink: #0b0b0c;
+  --graphite: #17171a;
+  --steel: #2a2a2e;
+  --grey: #8a8a90;
+  --silver: #c9c9cd;
+  --paper: #ededeb;
+  --white: #ffffff;
+
+  /* Text on dark */
+  --text: var(--paper);
+  --text-mute: rgba(237, 237, 235, 0.66);
+  --text-faint: rgba(237, 237, 235, 0.42);
+
+  /* Lines */
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.24);
+
+  /* Glass: one recipe, three strengths */
+  --glass: rgba(14, 14, 16, 0.38);
+  --glass-strong: rgba(10, 10, 12, 0.76);
+  --glass-hi: rgba(255, 255, 255, 0.06);
+  --glass-blur: 22px;
+
+  /* Type. Display: wide grotesk (engineering, speed). Mono: specs and data. */
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --display-wdth: 125;
+  --display-wght: 300;
+
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-base: 1.0625rem;
+  --t-md: 1.25rem;
+  --t-lg: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+  --t-xl: clamp(1.8rem, 1.2rem + 2vw, 2.75rem);
+  --t-display: clamp(3.2rem, 1.2rem + 8vw, 10rem);
+  --t-display-md: clamp(2.4rem, 1.2rem + 4.6vw, 5.75rem);
+
+  /* Space and shape */
+  --pad: clamp(1.25rem, 4.5vw, 5rem);
+  --gap: clamp(1rem, 2vw, 1.75rem);
+  --section-y: clamp(6rem, 14vh, 11rem);
+  --radius-l: 24px;
+  --radius-m: 16px;
+  --radius-s: 10px;
+  --nav-h: 76px;
+  --max: 1440px;
+
+  /* Motion (CSS side; GSAP eases live in src/core/gsap.js) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Depth */
+  --shadow-l: 0 40px 100px -40px rgba(0, 0, 0, 0.85);
+  --shadow-m: 0 24px 60px -28px rgba(0, 0, 0, 0.7);
+  --inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}

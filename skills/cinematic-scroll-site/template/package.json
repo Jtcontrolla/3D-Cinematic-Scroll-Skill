@@ -1,0 +1,22 @@
+{
+  "name": "cinematic-scroll-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Scroll-scrubbed cinematic website: one fixed film, GSAP ScrollTrigger, in-video hotspots.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check-site.mjs .",
+    "demo-film": "node scripts/make-demo-film.mjs --out public/media",
+    "video": "node scripts/prepare-video.mjs",
+    "frames": "node scripts/extract-frames.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

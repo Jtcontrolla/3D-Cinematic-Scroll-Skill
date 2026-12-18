@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.frames/
+.DS_Store
+Thumbs.db
+*.log
+# Local Claude Code state
+.claude/
+# Rendered demo media is generated, never committed
+skills/cinematic-scroll-site/template/public/media/

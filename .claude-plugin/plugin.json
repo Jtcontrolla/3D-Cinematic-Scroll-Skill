@@ -1,0 +1,10 @@
+{
+  "name": "cinematic-scroll-site",
+  "version": "1.0.0",
+  "description": "Build premium 3D cinematic scroll-driven websites: one fixed video scrubbed by GSAP ScrollTrigger, interactive hotspots that track subjects inside the film, glass panels, custom cursor, CSS depth. Includes a working Vite starter, FFmpeg video tooling and a QA checker.",
+  "author": {
+    "name": "Timothy-Jacob Miyenseigha Marvellous"
+  },
+  "license": "MIT",
+  "keywords": ["gsap", "scrolltrigger", "scroll-video", "cinematic", "website", "hotspots", "glassmorphism", "landing-page", "vite"]
+}
